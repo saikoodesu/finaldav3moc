@@ -1,0 +1,46 @@
+
+.header {
+    height: 65px;
+    padding: 0 50px;
+    background-color: #1a1a2e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #25252d;
+}
+
+.logo {
+    background: linear-gradient(90deg, #9875E8, #70D6A0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.nav {
+    display: flex;
+    
+    gap: 30px;
+}
+
+.nav a {
+    
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: rgb(103, 51, 216);
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .nav {
+        gap: 14px;
+    }
+}
