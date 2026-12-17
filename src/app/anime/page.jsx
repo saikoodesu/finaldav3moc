@@ -92,13 +92,7 @@ const updatedlibrary = [...library, animewithstatus];
                 Discover your next favorite anime.
          </p>
 
-        <input
-            className={style.search}
-            type="text"
-            placeholder="Search anime..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-        />
+        <input className={style.search} type="text" placeholder="Search anime..." value={search} onChange={(e) => setSearch(e.target.value)}/>
 
     {loading ? (
             <p className={style.wait}>Loading your animes...</p>
