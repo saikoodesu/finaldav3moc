@@ -38,6 +38,8 @@
 
 .card {
     overflow: hidden;
+    text-decoration: none;
+    color: inherit;
 }
 
 .card img {
