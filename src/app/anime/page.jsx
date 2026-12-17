@@ -9,6 +9,14 @@ export default function Anime() {
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
     const [selectedAnime, setSelectedAnime] = useState(null);
+    const [library, setLibrary] = useState([]);
+
+    useEffect(() => {
+    const savedanime = JSON.parse(
+        localStorage.getItem("animeLibrary") || "[]"
+    );
+    setLibrary(savedanime);
+}, []);
 
     useEffect(() => {
         async function getanime() {
@@ -33,9 +41,7 @@ export default function Anime() {
             }
         }
     }
-`;
-
-            
+`;       
  const response = await fetch("https://graphql.anilist.co", {
         method: "POST",
         headers: {
@@ -60,6 +66,25 @@ export default function Anime() {
         getanime();
 }, [search]);
 
+function addtolibrary(selectedAnime) {
+    const alreadyadded = library.some(
+        (item) => item.id === selectedAnime.id
+    );
+
+    if (alreadyadded) return;
+
+    const animewithstatus = { ...selectedAnime, status: "Plan to Watch"};
+
+const updatedlibrary = [...library, animewithstatus];
+
+    setLibrary(updatedlibrary);
+
+    localStorage.setItem(
+        "animeLibrary",
+        JSON.stringify(updatedlibrary)
+    );
+}
+
     return (
     <main className={style.main}>
         <h1 className={style.title}>Explore anime</h1>
@@ -81,10 +106,7 @@ export default function Anime() {
             <div className={style.grid}>
         {anime.map((item) => (
         <div key={item.id} className={style.card} onClick={() => setSelectedAnime(item)}>
-        <img
-            src={item.coverImage.large}
-            alt={item.title.english}
-        />
+        <img src={item.coverImage.large} alt={item.title.english}/>
     <h3>{item.title.english}</h3>
     <p>⭐ {item.averageScore ?? "N/A"}</p>
             </div>
@@ -92,38 +114,37 @@ export default function Anime() {
     </div>
 )}
 
-            {selectedAnime && (
-            <div
-                className={style.overlay}
-                onClick={() => setSelectedAnime(null)}
-            >
-                <div
-                    className={style.modal}
-                    onClick={(e) => e.stopPropagation()}
-                >
-                    <button onClick={() => setSelectedAnime(null)}>
-                        x
-                    </button>
-
-                    <img
-                        src={selectedAnime.coverImage.large}
-                        alt={selectedAnime.title.english}
-                    />
-
-                    <div>
-                        <h2>
-                            {selectedAnime.title.english}
-                        </h2>
-                        <p>
-                            ⭐ {selectedAnime.averageScore ?? "N/A"}/100
-                        </p>
-                        <p>
-                            {selectedAnime.description || "No description available."}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            )}
-        </main>
+    {selectedAnime && (
+        <div className={style.overlay} onClick={() => setSelectedAnime(null)}>
+        <div className={style.modal}onClick={(e) => e.stopPropagation()}>    
+        <button  className={style.closebutton}onClick={() => setSelectedAnime(null)}>
+              x
+        </button>
+        <div className={style.forthebutton}>
+        <img src={selectedAnime.coverImage.large}  alt={selectedAnime.title.english}/>
+            <button className={style.addbutton}onClick={() => addtolibrary(selectedAnime)}
+    disabled={library.some(
+    (item) => item.id === selectedAnime.id
+    )}>
+    {library.some((item) => item.id === selectedAnime.id)
+        ? "✓ Added to Library"
+        : "+ Add to Library"}
+</button>
+</div>
+    <div>
+        <h2>
+            {selectedAnime.title.english}
+        </h2>
+        <p>
+        ⭐ {selectedAnime.averageScore ?? "N/A"}/100
+        </p>
+        <p>
+            {selectedAnime.description || "No description available."}
+        </p>
+    </div>
+        </div>
+        </div>
+    )}
+    </main>
     );
 }

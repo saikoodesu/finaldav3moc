@@ -84,15 +84,6 @@
 }
 
 
-
-
-
-
-
-
-
-
-
 .card {
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -150,7 +141,7 @@
     color: #c5c5d5;
 }
 
-.modal button {
+.closebutton {
     position: absolute;
     top: 12px;
     right: 15px;
@@ -163,11 +154,38 @@
 
 .modal button:hover {
     color: #9875E8;
+    
 }
-modal button:focus {
+.modal button:focus {
     outline: none;
 }
 
+.forthebutton {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    width: 220px;
+}
+
+.modal .addbutton {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #9875E8;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.addbutton:hover {
+    background: #8060d0;
+}
+
+.addbutton:disabled {
+    background: #30264d;
+    cursor: default;
+}
 
 @keyframes fadeIn {
     from { opacity: 0; }
