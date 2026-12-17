@@ -1,9 +1,10 @@
+
 .footer {
     background-color: #1a1a2e;
     color: white;
     font-size: 15px;
     font-weight: 700;
-    height: 35px;
+    min-height: 35px;
     padding: 0 50px;
     display: flex;
     align-items: center;
@@ -13,15 +14,36 @@
     left: 0;
     right: 0;
     border-bottom: 1px solid #25252d;
+    z-index: 100;
 }
 
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #9875E8;
+}
 
 @media (max-width: 600px) {
     .footer {
-        padding: 0 5%;
+        padding: 8px 5%;
+        font-size: 12px;
+        gap: 12px;
+        flex-wrap: wrap;
     }
-
     .nav {
         gap: 14px;
+    }
+    .nav a {
+        font-size: 12px;
     }
 }
